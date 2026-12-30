@@ -1,0 +1,28 @@
+[package]
+name = "macos-cursors"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "macOS Cursors for Windows"
+
+[dependencies]
+anyhow = "1"
+flate2 = "1"
+fluent-gpui-components = { path = "../../fluent-gpui-components/src/fluent-gpui-components" }
+gpui = { package = "gpui-pre", version = "=0.3.12" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.12" }
+image = { version = "0.25", default-features = false }
+winreg = { version = "0.56", features = ["transactions"] }
+windows-sys = { version = "0.61", features = ["Win32_UI_WindowsAndMessaging", "Win32_Globalization"] }
+
+[build-dependencies]
+flate2 = "1"
+winresource = "0.1"
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = true
+opt-level = 2

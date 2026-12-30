@@ -6,6 +6,37 @@ The current macOS system cursors as clean SVG and PNG, extracted from macOS 27 (
 
 Most "macOS cursor" packs online are traced from old bitmaps, so their edges wobble and they still show the pre-Tahoe shapes. These files are converted straight from the vector PDFs that ship inside macOS, without any retracing, so the geometry is exactly Apple's and stays sharp at any size.
 
+## Windows
+
+**Recommended download for Windows x64 — `macos-cursors.exe`** in the release assets. This standalone installer includes both styles and works offline. Choose **No shadow** or **Shadow**, then **Install**. Clear **Apply selected style now** to register both schemes without changing your current pointers.
+
+Run the EXE again to switch styles, restore your pre-installation pointers or uninstall. It saves both sets under `%LOCALAPPDATA%\macos-cursors` and registers them for the current user without elevation. The Cursor Studio schemes are independent of the INF schemes.
+
+### Gallery and manual installation
+
+Open [preview.html](preview.html) locally in a recent Edge or Chrome. Switch between **No shadow** and **Shadow** to compare the same cursor at the same size, zoom and animation frame. Both individual downloads and the full ZIP follow the selected version. The gallery works offline and supports light, dark and system themes.
+
+The gallery follows your browser language by default. Use the globe menu to choose English, Simplified Chinese, Traditional Chinese or Japanese. Search matches filenames and cursor names across all four languages. Translations are stored in [scripts/locales.json](scripts/locales.json) and embedded at build time.
+
+To install, extract each ZIP into a separate folder or use [cursor/windows/](cursor/windows/) and [cursor/windows-shadow/](cursor/windows-shadow/) directly. Right-click the desired `Install.inf` and choose **Install**. Open `main.cpl`, select **macOS 27** or **macOS 27 (Shadow)** under **Pointers**, then **Apply**. Both schemes can coexist. Each uses 17 pointers and includes 29 more in `extras/` for manual selection.
+
+The shadow version composites two soft black shadows from each frame's alpha channel, preserving the original artwork position and hotspot. Turn off **Enable pointer shadow** in Mouse Properties when comparing the schemes to avoid adding a second shadow.
+
+The Windows build renders the SVGs with a shared crop across animation frames and scales the hotspots from `cursors.json`. It adds pen, alternate select, location and person artwork, plus a standalone busy spinner taken from `busybutclickable`. Static cursors embed eight sizes from 32 to 128 px. Animations embed 32, 40, 48, 64 and 80 px frames.
+
+Rebuild the files, ZIP and standalone gallery with `uv run scripts/build_windows.py`. Edit [scripts/gallery.html](scripts/gallery.html) to change the gallery template. On Windows, run `uv run --no-project scripts/check_windows.py` to check the archive, bitmaps and native cursor hotspots without applying the scheme.
+
+### Build the installer
+
+On Windows, install Rust for MSVC, Visual Studio C++ build tools and the Windows SDK. Place [fluent-gpui-components](https://github.com/emako/fluent-gpui-components/tree/281c28c4318e2d6d97966a4ec0e14c6e199541af) beside this repository. From this repository's root, run
+
+```powershell
+cargo test --release --locked --manifest-path installer/Cargo.toml
+cargo rustc --release --locked --manifest-path installer/Cargo.toml -- -C target-feature=+crt-static
+```
+
+The build embeds the files in `cursor/` and localized pointer names from `scripts/locales.json` into `installer/target/release/macos-cursors.exe`. Tests use temporary files and a separate registry key. The Windows installer workflow builds a downloadable artifact on manual runs and prepares a draft release for version tags starting with `v`.
+
 ## What's inside
 
 | Path | Contents |

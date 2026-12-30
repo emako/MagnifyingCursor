@@ -1,0 +1,31 @@
+[Version]
+Signature="$Windows NT$"
+
+[DefaultInstall]
+CopyFiles=CursorFiles
+AddReg=CursorScheme
+
+[DestinationDirs]
+CursorFiles=10,Cursors\macOS27
+
+[CursorScheme]
+HKCU,"Control Panel\Cursors\Schemes","macOS 27",0x00000000,"%10%\Cursors\macOS27\arrow.cur,%10%\Cursors\macOS27\help.cur,%10%\Cursors\macOS27\busybutclickable.ani,%10%\Cursors\macOS27\busy.ani,%10%\Cursors\macOS27\cross.cur,%10%\Cursors\macOS27\ibeamhorizontal.cur,%10%\Cursors\macOS27\pen.cur,%10%\Cursors\macOS27\notallowed.cur,%10%\Cursors\macOS27\resizenorthsouth.cur,%10%\Cursors\macOS27\resizeeastwest.cur,%10%\Cursors\macOS27\resizenorthwestsoutheast.cur,%10%\Cursors\macOS27\resizenortheastsouthwest.cur,%10%\Cursors\macOS27\move.cur,%10%\Cursors\macOS27\up.cur,%10%\Cursors\macOS27\pointinghand.cur,%10%\Cursors\macOS27\pin.cur,%10%\Cursors\macOS27\person.cur"
+
+[CursorFiles]
+arrow.cur
+help.cur
+busybutclickable.ani
+busy.ani
+cross.cur
+ibeamhorizontal.cur
+pen.cur
+notallowed.cur
+resizenorthsouth.cur
+resizeeastwest.cur
+resizenorthwestsoutheast.cur
+resizenortheastsouthwest.cur
+move.cur
+up.cur
+pointinghand.cur
+pin.cur
+person.cur
